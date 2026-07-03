@@ -43,10 +43,10 @@ public class ExpandCommand {
         if (!checkExpandPermission(context.getSource(), player, claim, mode)) {
             return 0;
         }
-        if (amount <= 0) {
+        /*if (amount <= 0) {
             sendExpandError(context.getSource(), "flan.invalidDistance");
             return 0;
-        }
+        }*/
         Direction facing = player.getDirection();
         if ((!claim.is3d() || !mode.is3d) && (facing == Direction.UP || facing == Direction.DOWN)) {
             sendExpandError(context.getSource(), facing == Direction.UP ? "flan.expandUpDisabled" : "flan.expandDownDisabled");
