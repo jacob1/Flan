@@ -520,11 +520,13 @@ public class Claim implements IPermissionContainer {
         if (group == null) {
             this.playersGroups.remove(player);
             this.setDirty(true);
+            MapCalls.updateClaimGroupMemberships(this);
             return true;
         }
         if (!this.playersGroups.containsKey(player) || force) {
             this.playersGroups.put(player, group);
             this.setDirty(true);
+            MapCalls.updateClaimGroupMemberships(this);
             return true;
         }
         return false;
@@ -604,6 +606,7 @@ public class Claim implements IPermissionContainer {
                     toRemove.add(uuid);
             });
             toRemove.forEach(this.playersGroups::remove);
+            MapCalls.updateClaimGroupMemberships(this);
             this.setDirty(true);
             return true;
         }
@@ -979,15 +982,7 @@ public class Claim implements IPermissionContainer {
             if (infoType == InfoType.ALL || infoType == InfoType.GROUP) {
                 Component groupsHeader = ClaimUtils.translatedText("flan.claimGroupInfoHeader", ChatFormatting.GOLD);
                 boolean shownHeader = false;
-                Map<String, List<String>> nameToGroup = new HashMap<>();
-                for (Map.Entry<UUID, String> e : this.playersGroups.entrySet()) {
-                    ClaimUtils.fetchUsername(e.getKey(), this.level.getServer(), true).ifPresent(name ->
-                            nameToGroup.merge(e.getValue(), Lists.newArrayList(name), (old, val) -> {
-                                old.add(name);
-                                return old;
-                            })
-                    );
-                }
+                Map<String, List<String>> nameToGroup = getGroupToNames();
                 for (Map.Entry<String, Map<Identifier, Boolean>> e : this.permissions.entrySet()) {
                     // Show groups header only if there's any groups to show
                     if (!shownHeader) {
@@ -1002,6 +997,20 @@ public class Claim implements IPermissionContainer {
         }
         l.add(ClaimUtils.translatedText("\\===========================================/", ChatFormatting.GREEN));
         return l;
+    }
+
+    public Map<String, List<String>> getGroupToNames() {
+        Map<String, List<String>> nameToGroup = new HashMap<>();
+        for (Map.Entry<UUID, String> e : this.playersGroups.entrySet()) {
+            ClaimUtils.fetchUsername(e.getKey(), this.level.getServer(), true).ifPresent(name ->
+                nameToGroup.merge(e.getValue(), Lists.newArrayList(name), (old, val) -> {
+                    old.add(name);
+                    return old;
+                })
+            );
+        }
+
+        return nameToGroup;
     }
 
     private static Component fromPermissionMap(String lang, Map<Identifier, Boolean> map) {
