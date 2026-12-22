@@ -25,8 +25,8 @@ public class FakePlayerCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
         builder.then(Commands.literal("fakePlayer").executes(FakePlayerCommand::toggleFakePlayer)
-                .then(Commands.literal("add").requires(requirements.check(PermissionNodeHandler.CMD_FAKE_PLAYER)).then(Commands.argument("uuid", UuidArgument.uuid()).executes(FakePlayerCommand::addFakePlayer)))
-                .then(Commands.literal("remove").requires(requirements.check(PermissionNodeHandler.CMD_FAKE_PLAYER))
+                .then(Commands.literal("add").requires(requirements.check(PermissionNodeHandler.CMD_FAKE_PLAYER, true)).then(Commands.argument("uuid", UuidArgument.uuid()).executes(FakePlayerCommand::addFakePlayer)))
+                .then(Commands.literal("remove").requires(requirements.check(PermissionNodeHandler.CMD_FAKE_PLAYER, true))
                         .then(Commands.argument("uuid", UuidArgument.uuid()).suggests(CommandClaim.wrap((context, build) -> {
                             List<String> list = new ArrayList<>();
                             CommandSourceStack src = context.getSource();

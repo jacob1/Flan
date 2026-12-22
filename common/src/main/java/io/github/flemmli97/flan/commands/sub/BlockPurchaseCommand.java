@@ -14,9 +14,9 @@ import net.minecraft.commands.arguments.IntegerArgument;
 public class BlockPurchaseCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
-        builder.then(Commands.literal("buy").requires(requirements.check(PermissionNodeHandler.CMD_BUY, false))
+        builder.then(Commands.literal("buy").requires(requirements.check(PermissionNodeHandler.CMD_BUY, true))
                         .then(Commands.argument("amount", IntegerArgument.integer()).executes(BlockPurchaseCommand::buyClaimBlocks)))
-                .then(Commands.literal("sell").requires(requirements.check(PermissionNodeHandler.CMD_SELL, false))
+                .then(Commands.literal("sell").requires(requirements.check(PermissionNodeHandler.CMD_SELL, true))
                         .then(Commands.argument("amount", IntegerArgument.integer()).executes(BlockPurchaseCommand::sellClaimBlocks)));
     }
 

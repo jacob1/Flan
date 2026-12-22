@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class PersonalGroupCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
-        builder.then(Commands.literal("personalGroups").requires(requirements.check(PermissionNodeHandler.CMD_PERSONAL)).executes(PersonalGroupCommand::openPersonalGroups));
+        builder.then(Commands.literal("personalGroups").requires(requirements.check(PermissionNodeHandler.CMD_PERSONAL, true)).executes(PersonalGroupCommand::openPersonalGroups));
     }
 
     private static int openPersonalGroups(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

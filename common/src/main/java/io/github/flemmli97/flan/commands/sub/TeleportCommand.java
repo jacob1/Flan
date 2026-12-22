@@ -27,7 +27,7 @@ import java.util.UUID;
 public class TeleportCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
-        builder.then(Commands.literal("teleport").requires(requirements.check(PermissionNodeHandler.CMD_TELEPORT))
+        builder.then(Commands.literal("teleport").requires(requirements.check(PermissionNodeHandler.CMD_TELEPORT, true))
                 .then(Commands.literal("self").then(Commands.argument("claim", StringArgument.string()).suggests(CommandClaim.wrap((ctx, b) -> CommandHelpers.claimSuggestions(ctx, b, ctx.getSource().getPlayerOrException().getUUID())))
                         .executes(TeleportCommand::teleport)))
                 .then(Commands.literal("global").then(Commands.argument("claim", StringArgument.string()).suggests(CommandClaim.wrap((ctx, b) -> CommandHelpers.claimSuggestions(ctx, b, null)))

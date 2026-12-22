@@ -20,7 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class OpenMenuCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
-        builder.then(Commands.literal("menu").requires(requirements.check(PermissionNodeHandler.CMD_MENU)).executes(OpenMenuCommand::openMenu));
+        builder.then(Commands.literal("menu").requires(requirements.check(PermissionNodeHandler.CMD_MENU, true)).executes(OpenMenuCommand::openMenu));
     }
 
     private static int openMenu(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

@@ -24,7 +24,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class ClaimPermissionCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
-        builder.then(Commands.literal("permission").requires(requirements.check(PermissionNodeHandler.CMD_PERMISSION))
+        builder.then(Commands.literal("permission").requires(requirements.check(PermissionNodeHandler.CMD_PERMISSION, true))
                 .then(Commands.literal("personal").then(Commands.argument("group", StringArgument.string()).suggests(CommandClaim.wrap(CommandHelpers::personalGroupSuggestion))
                         .then(Commands.argument("permission", IdentifierArgument.id()).suggests(CommandClaim.wrap((ctx, b) -> CommandHelpers.permSuggestions(ctx, b, true)))
                                 .then(Commands.argument("toggle", StringArgument.word())

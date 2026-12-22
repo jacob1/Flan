@@ -18,7 +18,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class ClaimHomeCommand {
 
     public static <T extends ArgumentBuilder<CommandSourceStack, T>> void register(ArgumentBuilder<CommandSourceStack, T> builder, CommandClaim.Requirements<CommandSourceStack> requirements) {
-        builder.then(Commands.literal("setHome").requires(requirements.check(PermissionNodeHandler.CMD_HOME)).executes(ClaimHomeCommand::setClaimHome));
+        builder.then(Commands.literal("setHome").requires(requirements.check(PermissionNodeHandler.CMD_HOME, true)).executes(ClaimHomeCommand::setClaimHome));
     }
 
     private static int setClaimHome(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
