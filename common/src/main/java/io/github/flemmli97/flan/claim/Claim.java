@@ -960,7 +960,7 @@ public class Claim implements IPermissionContainer {
     }
 
     public List<Component> infoString(ServerPlayer player, InfoType infoType) {
-        boolean perms = this.canInteract(player, BuiltinPermission.EDITPERMS, player.blockPosition());
+        boolean perms = true;// || this.canInteract(player, BuiltinPermission.EDITPERMS, player.blockPosition());
         List<Component> l = new ArrayList<>();
         l.add(ClaimUtils.translatedText("/===========================================\\", ChatFormatting.GREEN));
         String ownerName = this.isAdminClaim() ? "Admin" : ClaimUtils.fetchUsername(this.owner, this.level.getServer(), true).orElse(this.owner.toString());
